@@ -4,7 +4,7 @@ import Bounded from "@/components/Bounded";
 import Heading from "@/components/Heading";
 import { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { MdCircle } from "react-icons/md";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -26,9 +26,26 @@ const TechList = ({ slice }: TechListProps): JSX.Element => {
     let ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: {
-          //hier die props rein
+          trigger: component.current,
+          start: "top bottom",
+          end:  "bottom top",
+          scrub: 4,
         },
       });
+
+      tl.fromTo(
+        ".tech-row",
+        {
+          x: (index) => {
+            return index % 2 === 0 ? gsap.utils.random(600, 400) : gsap.utils.random(-600, -400)
+          },
+        }, {
+          x: (index) => {
+            return index % 2 === 0 ? gsap.utils.random(-600, -400) : gsap.utils.random(600, 400)
+          },
+          ease: "power1.inOut",
+        }
+      )
     }, component);
     return () => ctx.revert();
   });
