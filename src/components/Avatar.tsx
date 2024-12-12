@@ -15,7 +15,7 @@ export default function Avatar({ image, className }: AvatarProps) {
   const component = useRef(null);
 
   useEffect(() => {
-    let ctx = gsap.context(() => {
+    const ctx = gsap.context(() => {
       gsap.fromTo(
         ".avatar",
         { opacity: 0, scale: 1.4 },
@@ -29,11 +29,11 @@ export default function Avatar({ image, className }: AvatarProps) {
         ).getBoundingClientRect();
         const componentCenterX = componentRect.left + componentRect.width / 2;
 
-        let componentPercent = {
+        const componentPercent = {
           x: (e.clientX - componentCenterX) / componentRect.width / 2,
         };
 
-        let distFromCenter = 1 - Math.abs(componentPercent.x);
+        const distFromCenter = 1 - Math.abs(componentPercent.x);
 
         gsap
           .timeline({
@@ -54,6 +54,7 @@ export default function Avatar({ image, className }: AvatarProps) {
           });
       };
     }, component);
+    return () => ctx.revert();
   }, []);
 
   return (

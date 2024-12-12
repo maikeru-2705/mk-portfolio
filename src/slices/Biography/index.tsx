@@ -2,9 +2,8 @@ import Bounded from "@/components/Bounded";
 import Button from "@/components/Button";
 import Heading from "@/components/Heading";
 import { Content } from "@prismicio/client";
-import { PrismicNextImage } from "@prismicio/next";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
-import Avatar from "./Avatar";
+import Avatar from "../../components/Avatar";
 
 /**
  * Props for `Biography`.
