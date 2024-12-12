@@ -32,8 +32,8 @@ export default function ContentList({
   const urlPrefix = contentType == "Blog" ? "/blog" : "/project";
 
   useEffect(() => {
-    let ctx = gsap.context(() => {
-      itemsRef.current.forEach((item, index) => {
+    const ctx = gsap.context(() => {
+      itemsRef.current.forEach((item) => {
         gsap.fromTo(
           item,
           {
@@ -52,10 +52,11 @@ export default function ContentList({
               end: "bottom center",
               toggleActions: "play none none none",
             },
-          }
+          },
         );
       });
-      return () => ctx.revert();
+
+      return () => ctx.revert(); // cleanup!
     }, component);
   }, []);
 
@@ -65,7 +66,7 @@ export default function ContentList({
 
       const speed = Math.sqrt(Math.pow(mousePos.x - lastMousePos.current.x, 2));
 
-      let ctx = gsap.context(() => {
+      const ctx = gsap.context(() => {
         if (currentItem != null) {
           const maxY = window.scrollY + window.innerHeight - 350;
           const maxX = window.innerWidth - 250;
@@ -131,7 +132,9 @@ export default function ContentList({
                 key={index}
                 className="list-item opacity-0f"
                 onMouseEnter={() => onMouseEnter(index)}
-                ref={(el) => (itemsRef.current[index] = el)}
+                ref={(el) => {
+                  itemsRef.current[index] = el;
+                }}                         
               >
                 <Link
                   href={urlPrefix + "/" + item.uid}
