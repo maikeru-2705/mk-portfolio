@@ -9,6 +9,7 @@ import Script from "next/script";
 import { MdMenu, MdClose } from "react-icons/md";
 import Button from "./Button";
 import { usePathname } from "next/navigation";
+import Script from "next/script";
 
 export default function NavBar({
   settings,
@@ -99,7 +100,7 @@ export default function NavBar({
           data-heyform-open-delay="5"
           data-heyform-open-scroll-percent="30"
           data-heyform-trigger-background="#1d4ed8"
-          data-heyform-hide-after-submit="false"
+          data-heyform-hide-after-submit="true"
           data-heyform-auto-close="3"
         />
       </ul>
@@ -127,7 +128,7 @@ function DesktopMenu({
   pathname: string;
 }) {
   return (
-    <div className="relative z-50 hidden flex-row items-center gap-1 bg-transparent py-0 md:flex">
+    <div className="relative z-50 hidden flex-row items-center gap-1 bg-transparent py-0 md:flex justify-end">
       {settings.data.nav_item.map(({ link, label }, index) => (
         <React.Fragment key={label}>
           <li>
