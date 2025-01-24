@@ -8,6 +8,7 @@ import Link from "next/link";
 import { MdMenu, MdClose } from "react-icons/md";
 import Button from "./Button";
 import { usePathname } from "next/navigation";
+import Script from "next/script";
 
 export default function NavBar({
   settings,
@@ -19,7 +20,11 @@ export default function NavBar({
 
   return (
     <nav aria-label="Main navigation">
-      <ul className="flex flex-col justify-between rounded-b-lg bg-slate-50 px-4 py-2 md:m-4 md:flex-row md:items-center md:rounded-xl">
+      <Script
+        src="https://www.unpkg.com/@heyform-inc/embed@latest/dist/index.umd.js"
+        strategy="lazyOnload"
+      />
+      <ul className="flex flex-col justify-between rounded-b-lg bg-slate-50 px-4 py-2 md:m-4 md:flex-row md:items-center md:justify-between md:rounded-xl">
         <div className="flex items-center justify-between">
           <NameLogo name={settings.data.name} />
           <button
@@ -81,15 +86,22 @@ export default function NavBar({
               )}
             </React.Fragment>
           ))}
-          <li>
-            <Button
-              linkField={settings.data.cta_link}
-              label={settings.data.cta_label}
-              className="ml-3"
-            />
-          </li>
         </div>
         <DesktopMenu settings={settings} pathname={pathname} />
+        <div
+          data-heyform-id="yjoy4T15"
+          data-heyform-type="popup"
+          data-heyform-custom-url="https://heyform.net/f/yjoy4T15"
+          data-heyform-position="bottom-right"
+          data-heyform-width="420"
+          data-heyform-height="540"
+          data-heyform-open-trigger="click"
+          data-heyform-open-delay="5"
+          data-heyform-open-scroll-percent="30"
+          data-heyform-trigger-background="#1d4ed8"
+          data-heyform-hide-after-submit="true"
+          data-heyform-auto-close="3"
+        />
       </ul>
     </nav>
   );
@@ -115,7 +127,7 @@ function DesktopMenu({
   pathname: string;
 }) {
   return (
-    <div className="relative z-50 hidden flex-row items-center gap-1 bg-transparent py-0 md:flex">
+    <div className="relative z-50 hidden flex-row items-center gap-1 bg-transparent py-0 md:flex justify-end">
       {settings.data.nav_item.map(({ link, label }, index) => (
         <React.Fragment key={label}>
           <li>
@@ -149,13 +161,6 @@ function DesktopMenu({
           )}
         </React.Fragment>
       ))}
-      <li>
-        <Button
-          linkField={settings.data.cta_link}
-          label={settings.data.cta_label}
-          className="ml-3"
-        />
-      </li>
     </div>
   );
 }
