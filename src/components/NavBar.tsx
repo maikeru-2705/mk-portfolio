@@ -6,7 +6,6 @@ import { Content, KeyTextField, asLink } from "@prismicio/client";
 import { PrismicNextLink } from "@prismicio/next";
 import Link from "next/link";
 import { MdMenu, MdClose } from "react-icons/md";
-import Button from "./Button";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 
