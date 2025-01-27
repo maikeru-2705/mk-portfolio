@@ -92,7 +92,7 @@ export default function NavBar({
           data-heyform-type="popup"
           data-heyform-custom-url="https://heyform.net/f/yjoy4T15"
           data-heyform-position="bottom-right"
-          data-heyform-width="420"
+          data-heyform-width="30%"
           data-heyform-height="540"
           data-heyform-open-trigger="click"
           data-heyform-open-delay="5"
