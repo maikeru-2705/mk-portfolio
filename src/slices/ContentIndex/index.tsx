@@ -17,8 +17,13 @@ const ContentIndex = async ({
   slice,
 }: ContentIndexProps): Promise<JSX.Element> => {
   const client = createClient();
-  const blogPosts = await client.getAllByType("blog_post");
-  const projects = await client.getAllByType("project");
+  // Newest first; without an ordering the API returns no guaranteed order.
+  const blogPosts = await client.getAllByType("blog_post", {
+    orderings: [{ field: "my.blog_post.date", direction: "desc" }],
+  });
+  const projects = await client.getAllByType("project", {
+    orderings: [{ field: "my.project.date", direction: "desc" }],
+  });
 
   const contentType = slice.primary.content_type || "Blog";
 
