@@ -13,7 +13,7 @@ export type BiographyProps = SliceComponentProps<Content.BiographySlice>;
 /**
  * Component for "Biography" Slices.
  */
-const Biography = ({ slice }: BiographyProps): JSX.Element => {
+const Biography = ({ slice }: BiographyProps): React.JSX.Element => {
   return (
     <Bounded
       data-slice-type={slice.slice_type}

@@ -15,7 +15,7 @@ export type ContentIndexProps = SliceComponentProps<Content.ContentIndexSlice>;
  */
 const ContentIndex = async ({
   slice,
-}: ContentIndexProps): Promise<JSX.Element> => {
+}: ContentIndexProps): Promise<React.JSX.Element> => {
   const client = createClient();
   // Newest first; without an ordering the API returns no guaranteed order.
   const blogPosts = await client.getAllByType("blog_post", {

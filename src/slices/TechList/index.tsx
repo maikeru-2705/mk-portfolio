@@ -19,7 +19,7 @@ export type TechListProps = SliceComponentProps<Content.TechListSlice>;
 /**
  * Component for "TechList" Slices.
  */
-const TechList = ({ slice }: TechListProps): JSX.Element => {
+const TechList = ({ slice }: TechListProps): React.JSX.Element => {
   const component = useRef(null);
 
   useEffect(() => {

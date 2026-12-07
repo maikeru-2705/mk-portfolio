@@ -10,7 +10,7 @@ export type ImageBlockProps = SliceComponentProps<Content.ImageBlockSlice>;
 /**
  * Component for "ImageBlock" Slices.
  */
-const ImageBlock = ({ slice }: ImageBlockProps): JSX.Element => {
+const ImageBlock = ({ slice }: ImageBlockProps): React.JSX.Element => {
   return (
     <PrismicNextImage field={slice.primary.image} imgixParams={{w: 200}} />
   );
