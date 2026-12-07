@@ -9,6 +9,10 @@ import { createClient, repositoryName } from "@/prismicio";
 
 const urbanist = Urbanist({ subsets: ["latin"] });
 
+// Re-render every page at least once a day, so time-dependent output
+// such as the footer year doesn't stay frozen at the last build.
+export const revalidate = 86400;
+
 export async function generateMetadata(): Promise<Metadata> {
   const client = createClient();
   const settings = await client.getSingle("settings");
@@ -25,14 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="bg-slate-900">
-      <head>
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
-        />
-      </head>
-      <body className={clsx(urbanist.className, "relative min-h-screen")}>
+    <html lang="de" className="overflow-x-clip bg-slate-900">
+      <body className={clsx(urbanist.className, "relative min-h-screen overflow-x-clip")}>
         <Header />
         {children}
         <div className="background-gradient absolute inset-0 -z-50 max-h-screen" />

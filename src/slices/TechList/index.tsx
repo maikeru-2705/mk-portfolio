@@ -53,7 +53,7 @@ const TechList = ({ slice }: TechListProps): JSX.Element => {
       );
     }, component);
     return () => ctx.revert();
-  });
+  }, []);
 
   return (
     <section
@@ -67,11 +67,18 @@ const TechList = ({ slice }: TechListProps): JSX.Element => {
           {slice.primary.heading}
         </Heading>
       </Bounded>
+      {/* Each name once, for screen readers, search engines and copy/paste. */}
+      <ul className="sr-only">
+        {slice.primary.tech_name.map((item, index) => (
+          <li key={index}>{item.tech_name}</li>
+        ))}
+      </ul>
+      {/* Decorative marquee: every name is repeated to fill the scrolling row. */}
       {slice.primary.tech_name.map((item, index) => (
         <div
           key={index}
           className="tech-row mb-8 flex items-center justify-center gap-4 text-slate-700"
-          aria-label={item.tech_name || undefined}
+          aria-hidden="true"
         >
           {Array.from({ length: 15 }, (_, index) => (
             <React.Fragment key={index}>
