@@ -85,7 +85,7 @@ const Hero = ({ slice }: HeroProps): React.JSX.Element => {
         <Shapes />
         <div className="col-start-1 md:row-start-1">
           <h1
-            className="mb-8 text-[clamp(2rem,8vmin,6rem)] md:text-[clamp(3rem,20vmin,20rem)] font-extrabold leading-none tracking-tighter whitespace-nowrap overflow-visible"
+            className="text-[clamp(2rem,8vmin,6rem)] md:text-[clamp(3rem,20vmin,20rem)] font-extrabold leading-none tracking-tighter whitespace-nowrap overflow-visible"
             aria-label={slice.primary.first_name + " " + slice.primary.last_name}
           >
             <span className="block text-slate-300">
@@ -94,13 +94,12 @@ const Hero = ({ slice }: HeroProps): React.JSX.Element => {
             <span className="-mt-[.2em] block text-slate-500">
               {renderLetters(slice.primary.last_name, "last")}
             </span>
-            <h1>
-              <span className="job-title block bg-gradient-to-tr from-blue-500 via-blue-200 to-blue-500 bg-clip-text text-base md:text-2xl lg:text-4xl font-bold uppercase tracking-[.15em] text-transparent opacity-0 whitespace-normal leading-tight">
-                {slice.primary.tag_line}
-              </span>
-
-            </h1>
           </h1>
+          <p className="mb-8">
+            <span className="job-title block bg-gradient-to-tr from-blue-500 via-blue-200 to-blue-500 bg-clip-text text-base md:text-2xl lg:text-4xl font-bold uppercase tracking-[.15em] text-transparent opacity-0 whitespace-normal leading-tight">
+              {slice.primary.tag_line}
+            </span>
+          </p>
         </div>
       </div>
     </Bounded>
