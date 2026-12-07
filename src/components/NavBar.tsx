@@ -7,7 +7,7 @@ import { PrismicNextLink } from "@prismicio/next";
 import Link from "next/link";
 import { MdMenu, MdClose } from "react-icons/md";
 import { usePathname } from "next/navigation";
-import Script from "next/script";
+import HeyFormEmbed from "@/components/HeyFormEmbed";
 
 export default function NavBar({
   settings,
@@ -19,10 +19,7 @@ export default function NavBar({
 
   return (
     <nav aria-label="Main navigation">
-      <Script
-        src="https://www.unpkg.com/@heyform-inc/embed@latest/dist/index.umd.js"
-        strategy="lazyOnload"
-      />
+      <HeyFormEmbed />
       <ul className="flex flex-col justify-between rounded-b-lg bg-slate-50 px-4 py-2 md:m-4 md:flex-row md:items-center md:justify-between md:rounded-xl">
         <div className="flex items-center justify-between">
           <NameLogo name={settings.data.name} />
@@ -87,20 +84,6 @@ export default function NavBar({
           ))}
         </div>
         <DesktopMenu settings={settings} pathname={pathname} />
-        <div
-          data-heyform-id="yjoy4T15"
-          data-heyform-type="popup"
-          data-heyform-custom-url="https://heyform.net/f/yjoy4T15"
-          data-heyform-position="bottom-right"
-          data-heyform-width="30%"
-          data-heyform-height="540"
-          data-heyform-open-trigger="click"
-          data-heyform-open-delay="5"
-          data-heyform-open-scroll-percent="30"
-          data-heyform-trigger-background="#1d4ed8"
-          data-heyform-hide-after-submit="true"
-          data-heyform-auto-close="3"
-        />
       </ul>
     </nav>
   );

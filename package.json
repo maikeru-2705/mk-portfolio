@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "slicemachine": "start-slicemachine",
     "set-up-content": "npx tsx@latest ./set-up-content.ts"
   },
@@ -26,6 +26,7 @@
     "three": "^0.171.0"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
     "@slicemachine/adapter-next": "^0.3.100",
     "@tailwindcss/typography": "^0.5.15",
     "@types/node": "^20",
@@ -34,7 +35,7 @@
     "@typescript-eslint/eslint-plugin": "^8.18.0",
     "@typescript-eslint/parser": "^8.18.0",
     "autoprefixer": "^10.0.1",
-    "eslint": "^8",
+    "eslint": "^9.39.5",
     "eslint-config-next": "^15.5.29",
     "postcss": "^8",
     "prettier": "^3.1.0",

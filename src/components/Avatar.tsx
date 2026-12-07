@@ -11,7 +11,12 @@ type AvatarProps = {
   className?: string;
 };
 
+// Used when the Prismic image has no alt text of its own.
+const FALLBACK_ALT = "Porträt von Mikail Killi";
+
 export default function Avatar({ image, className }: AvatarProps) {
+  const imageWithAlt =
+    image.url && !image.alt ? { ...image, alt: FALLBACK_ALT } : image;
   const component = useRef(null);
 
   useEffect(() => {
@@ -61,7 +66,7 @@ export default function Avatar({ image, className }: AvatarProps) {
     <div ref={component} className={clsx("relative h-full w-full", className)}>
       <div className="avatar aspect-square overflow-hidden rounded-3xl border-2 border-slate-700 opacity-0f">
         <PrismicNextImage
-          field={image}
+          field={imageWithAlt}
           className="avatar-image h-full w-full object-fill"
           imgixParams={{ q: 90 }}
         />
